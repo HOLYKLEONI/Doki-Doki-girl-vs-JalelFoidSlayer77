@@ -1,0 +1,187 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>U Wanna Hang With a MUSHTAQ</title>
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: url("india.jpg") no-repeat center center fixed;
+            background-size: cover;
+            position: relative;
+        }
+
+        .characters-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            padding-bottom: 50px;
+            box-sizing: border-box;
+        }
+
+        .char {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+            max-width: 350px;
+            z-index: 5;
+        }
+
+        .char:hover {
+            transform: scale(1.05) translateY(-10px);
+            filter: brightness(1.2) drop-shadow(0 15px 30px rgba(255,0,0,0.4));
+        }
+
+        #ui-layer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        #choices-container {
+            position: absolute;
+            bottom: 220px;
+            right: 5%;
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+            pointer-events: auto;
+        }
+
+        .choice-btn {
+            background: rgba(255, 255, 255, 0.95);
+            color: #1a1a1a;
+            border: 3px solid #ff0000;
+            padding: 15px 30px;
+            border-radius: 0 25px 0 25px;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 5px 5px 0px #7a0000;
+            min-width: 250px;
+            text-align: left;
+        }
+
+        .choice-btn:hover {
+            background: #ff0000;
+            color: white;
+            transform: translateX(-15px);
+            box-shadow: 10px 10px 0px #000;
+        }
+
+        #dialogue-box {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85%;
+            height: 160px;
+            background: linear-gradient(180deg, rgba(20,20,20,0.9) 0%, rgba(0,0,0,0.95) 100%);
+            border: 4px solid #ff0000;
+            border-radius: 15px;
+            padding: 25px;
+            box-sizing: border-box;
+            display: none;
+            pointer-events: auto;
+            box-shadow: 0 0 30px rgba(0,0,0,0.8);
+        }
+
+        #nom-perso {
+            font-size: 1.4em;
+            color: #ffcc00;
+            text-shadow: 2px 2px 0px #000;
+            display: block;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        #texte-dialogue {
+            font-size: 1.2em;
+            color: #fff;
+            line-height: 1.5;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgm" loop>
+        <source src="N3ON - She Wanna Hang With an Indian Song (Official Video).mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="characters-layer">
+        <img src="bigzaffy.jpg" class="char" onclick="parler('BigZaffi', 'You ready to handle the spice, Jalel?')">
+        <img src="xavieragartha.jpg" class="char" onclick="parler('Xavier', 'The secrets of Agartha are hidden in these streets...')">
+    </div>
+
+    <div id="ui-layer">
+  <div id="choices-container">
+        <button class="choice-btn" onclick="choisir()">Yeahh i love it too! But i  wloud love to take u heals somewhere else</button>
+        <button class="choice-btn" onclick="choisir()">WAFFFFF MOMY I WANT U </button>
+        <button class="choice-btn" onclick="choisir()">I'm a bit senstive -Help mama...</button>
+    </div>
+
+        <div id="dialogue-box">
+            <strong id="nom-perso">BigZaffy</strong>
+            <p id="texte-dialogue">Master-this place is so butifull I can belive that u take me here!!</p>
+        </div>
+    </div>
+
+    <script>
+        function parler(nom) {
+            const dialogueBox = document.getElementById("dialogue-box");
+            const choicesBox = document.getElementById("choices-container");
+            const nomElement = document.getElementById("nom-perso");
+            const texteElement = document.getElementById("texte-dialogue");
+            texteElement.innerText = "Master-this place is so butifull I can belive that u take me here!!";
+            nomElement.innerText = nom + " :";
+            dialogueBox.style.display = "block";
+            choicesBox.style.display = "flex";
+        }
+
+        function choisir() {
+            const dialogueTexte = document.getElementById("texte-dialogue");
+            const choicesBox = document.getElementById("choices-container");
+            dialogueTexte.innerText = "Come here if ur momy's good boy";
+            
+            choicesBox.innerHTML = "";
+            const btn1 = document.createElement("button");
+            btn1.className = "choice-btn";
+            btn1.innerHTML = "WAF WAF I'm momy's good boiiiii";
+            btn1.onclick = () => {
+                dialogueTexte.innerText = "comme here cutie";
+                setTimeout(() => {
+                    window.location.href = "goodnight/goonnight.html";
+                }, 2000);
+            };
+            const btn2 = document.createElement("button");
+            btn2.className = "choice-btn";
+            btn2.innerHTML = "HELLLL NAHHH I'm gooing with a other badie";
+            btn2.onclick = () => {
+                dialogueTexte.innerText = "BAKAA!";
+                setTimeout(() => {
+                    window.location.href = "../ddlc.html.cpp";
+                }, 2000);
+            };
+
+            choicesBox.appendChild(btn1);
+            choicesBox.appendChild(btn2);
+        }
+    </script>
+</body>
+</html>
+</html>

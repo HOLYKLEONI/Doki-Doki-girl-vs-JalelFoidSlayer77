@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Cooking with shawty</title>
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        body {
+            background-image: url("cuisine.png"); 
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            position: relative;
+        }
+
+        .personnage {
+            position: absolute;
+            bottom: 10%;
+            left: 20%;
+            width: 300px;
+            height: auto;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .personnage2 {
+            position: absolute;
+            bottom: 10%;  
+            left: 55%;     
+            width: 300px; 
+            height: auto;  
+            cursor: pointer;
+            transition: transform 0.2s; 
+        }
+
+        .personnage:hover, .personnage2:hover {
+            transform: scale(1.05);
+        }
+
+        #dialogue-box {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70%;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            border: 4px solid #ff0000; 
+            border-radius: 10px;
+            padding: 20px;
+            font-family: sans-serif;
+            display: none; 
+            z-index: 1000;
+        }
+        
+        #choices-container {
+            position: fixed;
+            bottom: 180px; 
+            right: 10%;
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1001;
+        }
+
+        .choice-btn {
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            border: 2px solid #ff0000;
+            padding: 10px 25px;
+            border-radius: 20px 0px 20px 0px;
+            font-family: sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-width: 200px;
+            text-align: left;
+        }
+
+        .choice-btn:hover {
+            background: #ff0000;
+            color: white;
+            transform: translateX(-10px);
+        }
+    </style>
+</head>
+<body>
+
+    <audio autoplay loop>
+        <source src="cookingwithkya Meets Diddy.mp3" type="audio/mpeg">
+    </audio>
+
+    <img src="teto.png" class="personnage" onclick="parler('HolyKleoni')">
+    <img src="xaviersobased.jpg" class="personnage2" onclick="parler('Xavier')">
+
+    <div id="choices-container">
+        <button class="choice-btn" onclick="choisir()">*clean up da milk* Ur serius bitch ! Its not even ur breast milk</button>
+        <button class="choice-btn" onclick="choisir()">no.smd</button>
+        <button class="choice-btn" onclick="choisir()">WTF I mean why i dont ALREDY cum bro </button>
+    </div>
+
+    <div id="dialogue-box">
+        <strong id="nom-perso" style="color: #ffcc00;">Nom :</strong>
+        <p id="texte-dialogue">OMGGG u put milk evrywere ! Stupid gooner i gonna beat ur ass upp</p>
+    </div>
+
+    <script>
+        function parler(nom) {
+            const dialogueBox = document.getElementById("dialogue-box");
+            const choicesBox = document.getElementById("choices-container");
+            const nomElement = document.getElementById("nom-perso");
+            const texteElement = document.getElementById("texte-dialogue");
+            texteElement.innerText = "OMGGG u put milk evrywere ! Stupid gooner i gonna beat ur ass upp";
+            nomElement.innerText = nom + " :";
+            dialogueBox.style.display = "block";
+            choicesBox.style.display = "flex";
+        }
+
+        function choisir() {
+            const dialogueTexte = document.getElementById("texte-dialogue");
+            const choicesBox = document.getElementById("choices-container");
+            dialogueTexte.innerText = "NWAHAHA I knew thant my ass dont let u undiferent let's make FreakyDiddy noise";
+            
+            choicesBox.innerHTML = "";
+            const btn1 = document.createElement("button");
+            btn1.className = "choice-btn";
+            btn1.innerHTML = "I HAVE DA DIDDY OIL COME HERE I WILL EYP";
+            btn1.onclick = () => {
+                dialogueTexte.innerText = "LET'S THE WORLD COME ALIVE";
+                setTimeout(() => {
+                    window.location.href = "king/final.html";
+                }, 2000);
+            };
+            const btn2 = document.createElement("button");
+            btn2.className = "choice-btn";
+            btn2.innerHTML = "HELLLL NAHHH I'm gooing with a other badie";
+            btn2.onclick = () => {
+                dialogueTexte.innerText = "L + Ratio + No rizz + No ohio buzz. bye bye !";
+                setTimeout(() => {
+                    window.location.href = "../ddlc.html.cpp";
+                }, 2000);
+            };
+
+            choicesBox.appendChild(btn1);
+            choicesBox.appendChild(btn2);
+        }
+    </script>
+</body>
+</html>

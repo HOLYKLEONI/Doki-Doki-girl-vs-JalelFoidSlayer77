@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>DA END</title>
+    <style>
+        :root {
+            --perso1-x: 65%;
+            --perso2-x: 35%;
+            --perso3-x: 5%;
+            --bg-image: url('bakground.png');
+        }
+
+        body, html {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        } 
+
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-image) no-repeat center center;
+            background-size: contain;
+            z-index: -1;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+        }
+
+        .char {
+            position: absolute;
+            bottom: 5%;
+            transition: transform 0.3s ease-in-out;
+            cursor: pointer;
+        }
+
+        .photo-perso1 {
+            left: var(--perso1-x);
+            width: 400px;
+        }
+
+        .photo-perso2 {
+            left: var(--perso2-x);
+            width: 320px;
+        }
+
+        .photo-perso3 {
+            left: var(--perso3-x);
+            width: 350px;
+        }
+
+        .char:hover {
+            transform: scale(1.1) translateY(-10px);
+            filter: brightness(1.2);
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgm" autoplay loop>
+        <source src="Mommy Shushes Her Baby Boy To Sleep [F4M][Age Regression][Baby Talk][Back Scratchies] - Mommy ASMR (128k).mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="background"></div>
+
+    <div class="container">
+        <img src="xaviah.png" class="char photo-perso1" alt="Xaviah">
+        <img src="zaf.png" class="char photo-perso2" alt="Zaf">
+        <img src="Capture d'écran 2026-05-04 221857.png" class="char photo-perso3" alt="Perso 3">
+    </div>
+
+    <script>
+        document.body.addEventListener('click', function() {
+            const audio = document.getElementById('bgm');
+            if (audio.paused) {
+                audio.play();
+            }
+        }, { once: true });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title> DA END</title>
+    <style>
+        :root {
+            --perso1-x: 50%;
+            --bg-image: url('jsuisaboutmarchestp.png');
+        }
+
+        body, html {
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            font-family: sans-serif;
+        } 
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-image) no-repeat center center;
+            background-size: cover;
+            z-index: -1;
+        }
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+        }
+        .photo-perso {
+            position: absolute;
+            bottom: 10%;
+            left: var(--perso2-x);
+            width: 300px; 
+            height: 10000px;
+            transition: transform 0.3s;
+        }
+
+        .video-perso:hover, .photo-perso:hover {
+            transform: scale(1.05);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgm" autoplay loop>
+        <source src="Gangsta Rap - Nigga Nigga Nigga - tagPeter (128k).mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="background"></div>
+
+    <div class="container">
+    </div>
+
+    <script>
+        document.body.addEventListener('click', function() {
+            const audio = document.getElementById('bgm');
+            if (audio.paused) {
+                audio.play();
+            }
+        }, { once: true });
+    </script>
+
+</body>
+</html>
